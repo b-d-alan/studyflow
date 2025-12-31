@@ -1,0 +1,35 @@
+"""
+a system to help me decide if i should do this now or later
+"""
+import datetime
+from my_python_package_custom_package import my_module
+
+
+def now_or_later():
+    now=datetime.datetime.now()
+    hour=now.hour
+    minute=now.minute
+    print(f"current time is {hour}:{minute:02d}")
+    print()
+    task=input("enter the task you are considering doing now or later: ")
+    print()
+    duration=input("how long will it take? ")
+    print()
+    urgency=my_module.yn("is this task urgent? ")
+    print()
+    importance=my_module.yn("is this task important? ")
+    if urgency and importance:
+        decision="Do it now!"
+    elif not urgency and not importance:
+        decision="Do it later."
+    elif urgency and not importance:
+        decision="Consider delegating it."
+    else:  # not urgency and importance
+        decision="Schedule a time to do it later."
+    
+    print(f"For the task '{task}': {decision}")
+while True:
+    now_or_later()
+    done=my_module.yn("are you done? ")
+    if done:
+        break
